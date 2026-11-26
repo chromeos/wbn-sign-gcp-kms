@@ -37,8 +37,9 @@ export interface GCPKeyInfo {
 const KMS_RESOURCE_SEGMENT_PATTERN = /^[A-Za-z0-9_-]+$/;
 
 /**
- * GCP project identifier or number, including domain-scoped IDs such as
- * `example.com:my-project`.
+ * GCP project ID, including domain-scoped IDs such as `example.com:my-project`.
+ * Numeric project numbers are rejected because Cloud KMS canonicalizes
+ * response resource names to the project ID.
  */
 const GCP_PROJECT_SEGMENT_PATTERN =
   /^[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?(?::[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?)?$/;
@@ -112,9 +113,13 @@ export function validateKeyInfo(keyInfo: unknown): GCPKeyInfo {
   };
 
   const project = readField('project');
-  if (!GCP_PROJECT_SEGMENT_PATTERN.test(project) || project.includes('..')) {
+  if (
+    !GCP_PROJECT_SEGMENT_PATTERN.test(project) ||
+    project.includes('..') ||
+    /^\d+$/.test(project)
+  ) {
     throw new Error(
-      `Invalid GCPKeyInfo.project: expected a single GCP project segment, got ${JSON.stringify(project)}`,
+      `Invalid GCPKeyInfo.project: expected a single GCP project ID (not a numeric project number), got ${JSON.stringify(project)}`,
     );
   }
 

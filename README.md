@@ -131,7 +131,8 @@ $ wbn-gcp-kms get-ids --key-id-json ./key1.json --key-id-json ./key2.json
 ```
 
 Sample JSON identifying a key (all five fields must be strings containing a
-single Cloud KMS resource segment; domain-scoped project IDs such as
+single Cloud KMS resource segment; `project` must be a project ID rather than a
+numeric project number, and domain-scoped project IDs such as
 `example.com:project-id` are supported):
 
 ```json
