@@ -370,6 +370,7 @@ describe('GCPWbnSigner', () => {
       { ...base, project: 'google.com:a..b' },
       { ...base, project: '..' },
       { ...base, project: 'a:b:c' },
+      { ...base, project: '123456789012' },
     ];
 
     for (const keyInfo of badCases) {

@@ -20,7 +20,7 @@
   "scripts": {
     "build": "npm run build:esm && npm run build:cjs && npm run build:cjs-types",
     "build:esm": "tsc",
-    "build:cjs": "esbuild --bundle --format=cjs --outfile=lib/wbn-sign-gcp-kms.cjs src/wbn-sign-gcp-kms.ts --platform=node",
+    "build:cjs": "esbuild --bundle --packages=external --format=cjs --outfile=lib/wbn-sign-gcp-kms.cjs src/wbn-sign-gcp-kms.ts --platform=node",
     "build:cjs-types": "node -e \"require('node:fs').copyFileSync('lib/wbn-sign-gcp-kms.d.ts', 'lib/wbn-sign-gcp-kms.d.cts')\"",
     "test": "jasmine tests/*.js tests/*.cjs && npm run test:types",
     "test:types": "tsc -p tests/types",
@@ -32,6 +32,10 @@
     "wbn-gcp-kms-sign": "./bin/wbn-gcp-kms-sign.js",
     "wbn-gcp-kms-get-ids": "./bin/wbn-gcp-kms-get-ids.js"
   },
+  "files": [
+    "bin/",
+    "lib/"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/chromeos/wbn-sign-gcp-kms"

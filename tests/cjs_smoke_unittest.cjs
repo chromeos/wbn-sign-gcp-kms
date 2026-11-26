@@ -48,5 +48,25 @@ describe('CJS bundle smoke test', () => {
         version: '1/../cryptoKeyVersions/999',
       }),
     ).toThrowError(/Invalid GCPKeyInfo\.version/);
+
+    expect(() =>
+      cjs.validateKeyInfo({
+        project: '123456789012',
+        location: 'global',
+        keyring: 'ring',
+        key: 'key',
+        version: '1',
+      }),
+    ).toThrowError(/Invalid GCPKeyInfo\.project/);
+
+    const signer = new cjs.GCPWbnSigner({
+      project: 'google.com:my-project',
+      location: 'global',
+      keyring: 'ring',
+      key: 'key',
+      version: '1',
+    });
+    expect(typeof signer.sign).toBe('function');
+    expect(typeof signer.getPublicKey).toBe('function');
   });
 });
