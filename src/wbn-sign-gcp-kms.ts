@@ -160,8 +160,8 @@ export class GCPWbnSigner implements ISigningStrategy {
    * @param {KeyManagementServiceClient} [kmsClient] Optional pre-constructed KeyManagementServiceClient - to be used for testing only.
    */
   constructor(keyInfo: GCPKeyInfo, kmsClient?: KeyManagementServiceClient) {
-    this.#kmsClient = kmsClient || new KeyManagementServiceClient();
     this.#keyInfo = validateKeyInfo(keyInfo);
+    this.#kmsClient = kmsClient || new KeyManagementServiceClient();
   }
 
   #getKeyVersionName(): string {
