@@ -15,7 +15,6 @@
  */
 
 import { KeyManagementServiceClient, protos } from '@google-cloud/kms';
-import { ISigningStrategy } from 'wbn-sign/lib/wbn-sign';
 import * as wbnSign from 'wbn-sign';
 import { KeyObject, createPublicKey } from 'crypto';
 import { crc32c, parseCrc32cValue } from './crc32c.js';
@@ -150,7 +149,7 @@ export interface GCPKeyInfoWithBundleId extends GCPKeyInfo {
 /**
  * Google Cloud Platform KMS based implementation of the ISigningStrategy.
  */
-export class GCPWbnSigner implements ISigningStrategy {
+export class GCPWbnSigner {
   #kmsClient: KeyManagementServiceClient;
   #keyInfo: GCPKeyInfo;
 
